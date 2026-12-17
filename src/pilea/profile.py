@@ -245,6 +245,9 @@ class GrowthProfiler:
             fit = RANSACRegressor(residual_threshold=r, random_state=seed).fit(x, y)
             return 2 ** (fit.estimator_.coef_[0] * (len(y) - 1))
 
+        if len(observation) < 2:
+            return None
+
         u, v, w = [], [], []
         for x in observation:
             fits = [ZTP(x=x).fit(components=n, max_iter=max_iter, tol=tol) for n in range(1, components + 1)]
